@@ -32,6 +32,7 @@ public partial class WorldScene : Node2D
     private PanelContainer _dialog;
     private Label _dialogName, _dialogText;
     private Interactable _near;
+    private Button _useBtn;
 
     private sealed class Interactable
     {
@@ -164,7 +165,9 @@ public partial class WorldScene : Node2D
         _cam = new Camera2D
         {
             Zoom = new Vector2(Zoom, Zoom),
-            LimitLeft = 0, LimitTop = 0, LimitRight = (int)Grid.Size, LimitBottom = (int)Grid.Size,
+            // a câmera passa um pouco das bordas: em cima fica a barra de status e embaixo os controles,
+            // então o monstrinho precisa de folga para nunca ficar escondido atrás deles
+            LimitLeft = 0, LimitTop = -190, LimitRight = (int)Grid.Size, LimitBottom = (int)Grid.Size + 330,
             PositionSmoothingEnabled = true, PositionSmoothingSpeed = 6,
         };
         PlayerNode.AddChild(_cam);
@@ -243,11 +246,11 @@ public partial class WorldScene : Node2D
         _prompt.MouseFilter = Control.MouseFilterEnum.Ignore;
         root.AddChild(_prompt);
         var usar = Ui.Btn("Usar (E)", Interact, 20);
-        usar.Name = "UseBtn";
+        _useBtn = usar;
         Ui.Place(usar, Control.LayoutPreset.CenterBottom, -95, -458, 95, -400);
         root.AddChild(usar);
 
-        _toast = Ui.Label("", 22, Ui.GoldSoft, HorizontalAlignment.Center);
+        _toast = Ui.ToastLabel();
         Ui.Place(_toast, Control.LayoutPreset.CenterTop, -320, 200, 320, 300);
         _toast.MouseFilter = Control.MouseFilterEnum.Ignore;
         _toast.Visible = false;
@@ -506,6 +509,7 @@ public partial class WorldScene : Node2D
     {
         _near = _things.Where(t => t.Pos.DistanceTo(PlayerNode.Position) < 78)
                        .OrderBy(t => t.Pos.DistanceTo(PlayerNode.Position)).FirstOrDefault();
+        _useBtn.Visible = _near != null;
         if (_near == null) { _prompt.Text = ""; return; }
         _prompt.Text = _near.Kind switch
         {

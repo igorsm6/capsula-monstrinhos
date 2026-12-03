@@ -100,7 +100,7 @@ public partial class HabitatScene : Node2D
         _cam = new Camera2D
         {
             Zoom = new Vector2(Zoom, Zoom),
-            LimitLeft = 0, LimitTop = 0, LimitRight = (int)ImgSize.X, LimitBottom = (int)ImgSize.Y,
+            LimitLeft = 0, LimitTop = -60, LimitRight = (int)ImgSize.X, LimitBottom = (int)ImgSize.Y + 190,
             PositionSmoothingEnabled = true,
             PositionSmoothingSpeed = 4,
             Offset = new Vector2(0, 70),
@@ -219,7 +219,7 @@ public partial class HabitatScene : Node2D
         var nav = new BottomNav { Current = "habitat", OnAdventure = Adventure, Toast = Toast };
         bottom.AddChild(nav);
 
-        _toast = Ui.Label("", 22, Ui.GoldSoft, HorizontalAlignment.Center);
+        _toast = Ui.ToastLabel();
         Ui.Place(_toast, Control.LayoutPreset.CenterTop, -300, 440, 300, 520);
         _toast.MouseFilter = Control.MouseFilterEnum.Ignore;
         _toast.Visible = false;
@@ -254,9 +254,10 @@ public partial class HabitatScene : Node2D
             var b = new Button { CustomMinimumSize = new Vector2(84, 84), FocusMode = Control.FocusModeEnum.None, TooltipText = h.M.Nick };
             if (h == _sel) b.AddThemeStyleboxOverride("normal", Ui.Box(new Color("2f3b2c"), Ui.Gold));
             var spr = MonsterSprite.Make(h.M.Sp);
-            spr.Position = new Vector2(42, 74);
+            spr.Position = new Vector2(42, 80);
+            spr.Scale = new Vector2(0.9f, 0.9f);
             b.AddChild(spr);
-            var lv = Ui.Label("Nv " + h.M.Lv, 14, Ui.GoldSoft); lv.Position = new Vector2(6, 2); lv.MouseFilter = Control.MouseFilterEnum.Ignore;
+            var lv = Ui.Label("Nv " + h.M.Lv, 14, Ui.GoldSoft); lv.AutowrapMode = TextServer.AutowrapMode.Off; lv.Position = new Vector2(6, 2); lv.MouseFilter = Control.MouseFilterEnum.Ignore;
             b.AddChild(lv);
             string id = h.M.Id;
             b.Pressed += () => Select(id);
@@ -392,7 +393,7 @@ public partial class HabitatScene : Node2D
     private void ClampCam()
     {
         var half = GetViewportRect().Size / Zoom / 2;
-        _cam.Position = new Vector2(Mathf.Clamp(_cam.Position.X, half.X, ImgSize.X - half.X), Mathf.Clamp(_cam.Position.Y, half.Y, ImgSize.Y - half.Y));
+        _cam.Position = new Vector2(Mathf.Clamp(_cam.Position.X, half.X, ImgSize.X - half.X), Mathf.Clamp(_cam.Position.Y, half.Y - 60, ImgSize.Y + 190 - half.Y));
     }
 
     public override void _Process(double delta)

@@ -84,6 +84,9 @@ public partial class Smoke : Node
                 if (w == null) continue;
                 var p = w.PlayerNode.Position;
                 Check(w.Grid.CanStand(p.X, p.Y), $"jogador em ponto livre em {area}");
+                var screen = w.GetCanvasTransform() * w.PlayerNode.Position;
+                float bottomUi = GetViewport().GetVisibleRect().Size.Y - 390;
+                Check(screen.Y > 150 && screen.Y < bottomUi, $"jogador visível na tela em {area} (y={screen.Y:0}, limite {bottomUi:0})");
                 await Shot("area_" + area);
 
                 if (area == "rota")

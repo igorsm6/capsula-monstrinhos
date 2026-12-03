@@ -96,6 +96,16 @@ public static class Ui
         return c;
     }
 
+    /// Aviso flutuante com fundo escuro, legível sobre qualquer mapa.
+    public static Label ToastLabel()
+    {
+        var l = Label("", 22, GoldSoft, HorizontalAlignment.Center);
+        l.AddThemeStyleboxOverride("normal", Box(new Color(0.03f, 0.04f, 0.04f, 0.86f), new Color(0.85f, 0.64f, 0.25f, 0.7f), 2, 4, 12));
+        l.MouseFilter = Control.MouseFilterEnum.Ignore;
+        l.Visible = false;
+        return l;
+    }
+
     public static ProgressBar Bar(Color fill, double max = 100)
     {
         var p = new ProgressBar { MaxValue = max, ShowPercentage = false, CustomMinimumSize = new Vector2(0, 18) };
