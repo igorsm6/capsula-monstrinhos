@@ -170,7 +170,7 @@ public partial class WorldScene : Node2D
             Zoom = new Vector2(Zoom, Zoom),
             // a câmera passa um pouco das bordas: em cima fica a barra de status e embaixo os controles,
             // então o monstrinho precisa de folga para nunca ficar escondido atrás deles
-            LimitLeft = 0, LimitTop = -60, LimitRight = (int)Grid.Size, LimitBottom = (int)Grid.Size + DeckWorld,
+            LimitLeft = 0, LimitTop = -150, LimitRight = (int)Grid.Size, LimitBottom = (int)Grid.Size + DeckWorld,
             PositionSmoothingEnabled = true, PositionSmoothingSpeed = 6,
         };
         PlayerNode.AddChild(_cam);
