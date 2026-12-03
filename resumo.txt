@@ -1,0 +1,40 @@
+ERROR: Condition "status < 0" is true. Returning: ERR_CANT_OPEN
+SMOKE ok   tela inicial abriu
+SMOKE ok   novo jogo criado
+SMOKE ok   habitat abriu
+SMOKE ok   área vila abriu
+SMOKE ok   jogador em ponto livre em vila
+SMOKE ok   jogador visível na tela em vila (y=607, limite 890)
+SMOKE ok   área rota abriu
+SMOKE ok   jogador em ponto livre em rota
+SMOKE ok   jogador visível na tela em rota (y=188, limite 890)
+SMOKE ok   ganhou XP no combate
+SMOKE equipe 4 -> 4
+SMOKE ok   área bosque abriu
+SMOKE ok   jogador em ponto livre em bosque
+SMOKE ok   jogador visível na tela em bosque (y=477, limite 890)
+SMOKE ok   área caverna abriu
+SMOKE ok   jogador em ponto livre em caverna
+SMOKE ok   jogador visível na tela em caverna (y=294, limite 890)
+SMOKE ok   área orla abriu
+SMOKE ok   jogador em ponto livre em orla
+SMOKE ok   jogador visível na tela em orla (y=651, limite 890)
+SMOKE ok   área mata abriu
+SMOKE ok   jogador em ponto livre em mata
+SMOKE ok   jogador visível na tela em mata (y=639, limite 890)
+SMOKE ok   área porto abriu
+SMOKE ok   jogador em ponto livre em porto
+SMOKE ok   jogador visível na tela em porto (y=478, limite 890)
+SMOKE ok   área cidade abriu
+SMOKE ok   jogador em ponto livre em cidade
+SMOKE ok   jogador visível na tela em cidade (y=645, limite 890)
+SMOKE ok   área neve abriu
+SMOKE ok   jogador em ponto livre em neve
+SMOKE ok   jogador visível na tela em neve (y=350, limite 890)
+SMOKE ok   área ruinas abriu
+SMOKE ok   jogador em ponto livre em ruinas
+SMOKE ok   jogador visível na tela em ruinas (y=572, limite 890)
+SMOKE ok   save gravado
+SMOKE ok   save recarregado
+SMOKE RESULTADO: tudo certo
+codigo=0
