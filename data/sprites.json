@@ -1,0 +1,370 @@
+{
+ "brasa": {
+  "w": 64,
+  "h": 64,
+  "cols": 8,
+  "rows": [
+   "ok",
+   "happy",
+   "sad",
+   "sleep",
+   "blink",
+   "walk",
+   "mini"
+  ],
+  "counts": {
+   "ok": 3,
+   "happy": 2,
+   "sad": 2,
+   "sleep": 2,
+   "blink": 1,
+   "walk": 8,
+   "mini": 2
+  }
+ },
+ "gota": {
+  "w": 64,
+  "h": 64,
+  "cols": 8,
+  "rows": [
+   "ok",
+   "happy",
+   "sad",
+   "sleep",
+   "blink",
+   "walk",
+   "mini"
+  ],
+  "counts": {
+   "ok": 5,
+   "happy": 2,
+   "sad": 2,
+   "sleep": 2,
+   "blink": 1,
+   "walk": 8,
+   "mini": 2
+  }
+ },
+ "folha": {
+  "w": 40,
+  "h": 40,
+  "cols": 4,
+  "rows": [
+   "ok",
+   "happy",
+   "sad",
+   "sleep",
+   "blink",
+   "walk",
+   "mini"
+  ],
+  "counts": {
+   "ok": 3,
+   "happy": 2,
+   "sad": 2,
+   "sleep": 2,
+   "blink": 1,
+   "walk": 4,
+   "mini": 2
+  }
+ },
+ "pedra": {
+  "w": 40,
+  "h": 40,
+  "cols": 6,
+  "rows": [
+   "ok",
+   "happy",
+   "sad",
+   "sleep",
+   "blink",
+   "walk",
+   "mini"
+  ],
+  "counts": {
+   "ok": 5,
+   "happy": 2,
+   "sad": 2,
+   "sleep": 2,
+   "blink": 1,
+   "walk": 6,
+   "mini": 2
+  }
+ },
+ "neve": {
+  "w": 40,
+  "h": 40,
+  "cols": 6,
+  "rows": [
+   "ok",
+   "happy",
+   "sad",
+   "sleep",
+   "blink",
+   "walk",
+   "mini"
+  ],
+  "counts": {
+   "ok": 5,
+   "happy": 2,
+   "sad": 2,
+   "sleep": 2,
+   "blink": 1,
+   "walk": 6,
+   "mini": 2
+  }
+ },
+ "estrela": {
+  "w": 40,
+  "h": 40,
+  "cols": 4,
+  "rows": [
+   "ok",
+   "happy",
+   "sad",
+   "sleep",
+   "blink",
+   "walk",
+   "mini"
+  ],
+  "counts": {
+   "ok": 2,
+   "happy": 2,
+   "sad": 2,
+   "sleep": 2,
+   "blink": 1,
+   "walk": 4,
+   "mini": 2
+  }
+ },
+ "fumo": {
+  "w": 40,
+  "h": 40,
+  "cols": 2,
+  "rows": [
+   "ok",
+   "happy",
+   "sad",
+   "sleep",
+   "blink",
+   "walk",
+   "mini"
+  ],
+  "counts": {
+   "ok": 2,
+   "happy": 2,
+   "sad": 2,
+   "sleep": 2,
+   "blink": 2,
+   "walk": 2,
+   "mini": 2
+  }
+ },
+ "drakyn": {
+  "w": 32,
+  "h": 32,
+  "cols": 4,
+  "rows": [
+   "ok",
+   "happy",
+   "sad",
+   "sleep",
+   "blink",
+   "walk",
+   "mini"
+  ],
+  "counts": {
+   "ok": 4,
+   "happy": 4,
+   "sad": 4,
+   "sleep": 4,
+   "blink": 4,
+   "walk": 4,
+   "mini": 2
+  }
+ },
+ "aquarys": {
+  "w": 32,
+  "h": 32,
+  "cols": 4,
+  "rows": [
+   "ok",
+   "happy",
+   "sad",
+   "sleep",
+   "blink",
+   "walk",
+   "mini"
+  ],
+  "counts": {
+   "ok": 4,
+   "happy": 4,
+   "sad": 4,
+   "sleep": 4,
+   "blink": 4,
+   "walk": 4,
+   "mini": 2
+  }
+ },
+ "sylvorn": {
+  "w": 32,
+  "h": 32,
+  "cols": 4,
+  "rows": [
+   "ok",
+   "happy",
+   "sad",
+   "sleep",
+   "blink",
+   "walk",
+   "mini"
+  ],
+  "counts": {
+   "ok": 4,
+   "happy": 4,
+   "sad": 4,
+   "sleep": 4,
+   "blink": 4,
+   "walk": 4,
+   "mini": 2
+  }
+ },
+ "necroxis": {
+  "w": 32,
+  "h": 32,
+  "cols": 4,
+  "rows": [
+   "ok",
+   "happy",
+   "sad",
+   "sleep",
+   "blink",
+   "walk",
+   "mini"
+  ],
+  "counts": {
+   "ok": 4,
+   "happy": 4,
+   "sad": 4,
+   "sleep": 4,
+   "blink": 4,
+   "walk": 4,
+   "mini": 2
+  }
+ },
+ "frostfang": {
+  "w": 32,
+  "h": 32,
+  "cols": 4,
+  "rows": [
+   "ok",
+   "happy",
+   "sad",
+   "sleep",
+   "blink",
+   "walk",
+   "mini"
+  ],
+  "counts": {
+   "ok": 4,
+   "happy": 4,
+   "sad": 4,
+   "sleep": 4,
+   "blink": 4,
+   "walk": 4,
+   "mini": 2
+  }
+ },
+ "aetherion": {
+  "w": 32,
+  "h": 32,
+  "cols": 4,
+  "rows": [
+   "ok",
+   "happy",
+   "sad",
+   "sleep",
+   "blink",
+   "walk",
+   "mini"
+  ],
+  "counts": {
+   "ok": 4,
+   "happy": 4,
+   "sad": 4,
+   "sleep": 4,
+   "blink": 4,
+   "walk": 4,
+   "mini": 2
+  }
+ },
+ "gorath": {
+  "w": 32,
+  "h": 32,
+  "cols": 4,
+  "rows": [
+   "ok",
+   "happy",
+   "sad",
+   "sleep",
+   "blink",
+   "walk",
+   "mini"
+  ],
+  "counts": {
+   "ok": 4,
+   "happy": 4,
+   "sad": 4,
+   "sleep": 4,
+   "blink": 4,
+   "walk": 4,
+   "mini": 2
+  }
+ },
+ "coralix": {
+  "w": 32,
+  "h": 32,
+  "cols": 4,
+  "rows": [
+   "ok",
+   "happy",
+   "sad",
+   "sleep",
+   "blink",
+   "walk",
+   "mini"
+  ],
+  "counts": {
+   "ok": 4,
+   "happy": 4,
+   "sad": 4,
+   "sleep": 4,
+   "blink": 4,
+   "walk": 4,
+   "mini": 2
+  }
+ },
+ "lumifae": {
+  "w": 32,
+  "h": 32,
+  "cols": 4,
+  "rows": [
+   "ok",
+   "happy",
+   "sad",
+   "sleep",
+   "blink",
+   "walk",
+   "mini"
+  ],
+  "counts": {
+   "ok": 4,
+   "happy": 4,
+   "sad": 4,
+   "sleep": 4,
+   "blink": 4,
+   "walk": 4,
+   "mini": 2
+  }
+ }
+}

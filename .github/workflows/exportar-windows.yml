@@ -1,0 +1,42 @@
+# Gera o .exe para Windows na nuvem do GitHub a cada push (ou manualmente em Actions → Run workflow).
+# O resultado fica em Actions → (a execução) → Artifacts → CapsulaMonstrinhos-Windows.
+name: Exportar Windows
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  windows:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Testes da lógica (C# puro)
+        run: dotnet run --project tests/CoreTests/CoreTests.csproj -- .
+
+      - name: Instalar Godot .NET e modelos de exportação
+        uses: chickensoft-games/setup-godot@v2
+        with:
+          version: 4.4.1
+          use-dotnet: true
+          include-templates: true
+
+      - name: Importar recursos e compilar o C#
+        run: |
+          godot --headless --import || true
+          dotnet build CapsulaMonstrinhos.csproj -c ExportRelease
+
+      - name: Exportar
+        run: |
+          mkdir -p build/windows
+          godot --headless --export-release "Windows" build/windows/CapsulaMonstrinhos.exe
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CapsulaMonstrinhos-Windows
+          path: build/windows/

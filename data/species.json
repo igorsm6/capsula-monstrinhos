@@ -1,0 +1,342 @@
+{
+ "brasa": {
+  "name": "Fennix",
+  "type": "fogo",
+  "profile": {
+   "name": "Piromante",
+   "mods": {
+    "dmg": 0.1,
+    "dot": 0.2,
+    "hp": -0.05
+   }
+  },
+  "basic": {
+   "n": "Bola de Fogo",
+   "d": "Projétil que aplica queimadura."
+  },
+  "cls": "Piroclasta",
+  "boss": false
+ },
+ "gota": {
+  "name": "Aquolotl",
+  "type": "água",
+  "profile": {
+   "name": "Conjurador das marés",
+   "mods": {
+    "area": 0.12,
+    "cdr": 0.06,
+    "dmg": -0.03
+   }
+  },
+  "basic": {
+   "n": "Jato d'Água",
+   "d": "Projétil que deixa o inimigo encharcado (mais lento e leva mais dano)."
+  },
+  "cls": "Hidromante",
+  "boss": false
+ },
+ "folha": {
+  "name": "Brotlin",
+  "type": "planta",
+  "profile": {
+   "name": "Guardião silvestre",
+   "mods": {
+    "hp": 0.12,
+    "summ": 0.15,
+    "spd": -0.05
+   }
+  },
+  "basic": {
+   "n": "Espinho",
+   "d": "Espinho que atravessa 1 inimigo."
+  },
+  "cls": "Druida",
+  "boss": false
+ },
+ "pedra": {
+  "name": "Gravorn",
+  "type": "pedra",
+  "profile": {
+   "name": "Tanque",
+   "mods": {
+    "hp": 0.2,
+    "armor": 0.1,
+    "spd": -0.1
+   }
+  },
+  "basic": {
+   "n": "Pedrada",
+   "d": "Pedra pesada que empurra o inimigo."
+  },
+  "cls": "Sentinela",
+  "boss": false
+ },
+ "neve": {
+  "name": "Nivalo",
+  "type": "gelo",
+  "profile": {
+   "name": "Controlador glacial",
+   "mods": {
+    "cdr": 0.08,
+    "proj": 0.12,
+    "hp": -0.05
+   }
+  },
+  "basic": {
+   "n": "Estilhaço",
+   "d": "Projétil rápido que gela. Três vezes gelado congela."
+  },
+  "cls": "Criomante",
+  "boss": false
+ },
+ "estrela": {
+  "name": "Lumira",
+  "type": "luz",
+  "profile": {
+   "name": "Invocador astral",
+   "mods": {
+    "summ": 0.2,
+    "area": 0.1,
+    "hp": -0.08
+   }
+  },
+  "basic": {
+   "n": "Raio de Luz",
+   "d": "Projétil que persegue o inimigo."
+  },
+  "cls": "Astral",
+  "boss": false
+ },
+ "fumo": {
+  "name": "Umbrix",
+  "type": "sombra",
+  "profile": {
+   "name": "Assassino",
+   "mods": {
+    "crit": 0.07,
+    "spd": 0.1,
+    "hp": -0.1
+   }
+  },
+  "basic": {
+   "n": "Garra",
+   "d": "Golpe curto em arco que marca o inimigo (+20% de dano recebido)."
+  },
+  "cls": "Assassino",
+  "boss": false
+ },
+ "drakyn": {
+  "name": "Drakyn",
+  "type": "fogo",
+  "profile": {
+   "name": "Devastador",
+   "mods": {
+    "dmg": 0.15,
+    "area": 0.12,
+    "spd": -0.06
+   }
+  },
+  "basic": {
+   "n": "Sopro triplo",
+   "d": "Ataque em leque."
+  },
+  "cls": "Dragão vulcânico",
+  "boss": false
+ },
+ "aquarys": {
+  "name": "Aquarys",
+  "type": "água",
+  "profile": {
+   "name": "Atirador marinho",
+   "mods": {
+    "proj": 0.2,
+    "spd": 0.06,
+    "hp": -0.05
+   }
+  },
+  "basic": {
+   "n": "Jato perfurante",
+   "d": "Ataque de projétil."
+  },
+  "cls": "Leviatã",
+  "boss": false
+ },
+ "sylvorn": {
+  "name": "Sylvorn",
+  "type": "planta",
+  "profile": {
+   "name": "Protetor ancestral",
+   "mods": {
+    "hp": 0.18,
+    "armor": 0.06,
+    "spd": -0.08
+   }
+  },
+  "basic": {
+   "n": "Espinhos ancestrais",
+   "d": "Ataque em leque."
+  },
+  "cls": "Guardião silvestre",
+  "boss": false
+ },
+ "necroxis": {
+  "name": "Necroxis",
+  "type": "sombra",
+  "profile": {
+   "name": "Feiticeiro sombrio",
+   "mods": {
+    "dot": 0.25,
+    "leech": 0.03,
+    "hp": -0.08
+   }
+  },
+  "basic": {
+   "n": "Orbe sombrio",
+   "d": "Ataque de projétil."
+  },
+  "cls": "Ceifador",
+  "boss": false
+ },
+ "frostfang": {
+  "name": "Frostfang",
+  "type": "gelo",
+  "profile": {
+   "name": "Predador glacial",
+   "mods": {
+    "spd": 0.12,
+    "crit": 0.04,
+    "hp": -0.05
+   }
+  },
+  "basic": {
+   "n": "Garras glaciais",
+   "d": "Ataque corpo a corpo direcional."
+  },
+  "cls": "Caçador ártico",
+  "boss": false
+ },
+ "aetherion": {
+  "name": "Aetherion",
+  "type": "luz",
+  "profile": {
+   "name": "Artilheiro celestial",
+   "mods": {
+    "proj": 0.2,
+    "dmg": 0.08,
+    "hp": -0.08
+   }
+  },
+  "basic": {
+   "n": "Plumas celestes",
+   "d": "Ataque em leque."
+  },
+  "cls": "Arauto solar",
+  "boss": false
+ },
+ "gorath": {
+  "name": "Gorath",
+  "type": "pedra",
+  "profile": {
+   "name": "Colosso",
+   "mods": {
+    "hp": 0.25,
+    "armor": 0.12,
+    "spd": -0.12
+   }
+  },
+  "basic": {
+   "n": "Punho sísmico",
+   "d": "Ataque corpo a corpo direcional."
+  },
+  "cls": "Titã cristalino",
+  "boss": false
+ },
+ "coralix": {
+  "name": "Coralix",
+  "type": "água",
+  "profile": {
+   "name": "Defensor costeiro",
+   "mods": {
+    "armor": 0.1,
+    "hp": 0.12,
+    "spd": -0.06
+   }
+  },
+  "basic": {
+   "n": "Pinça das marés",
+   "d": "Ataque corpo a corpo direcional."
+  },
+  "cls": "Guardião coralino",
+  "boss": false
+ },
+ "lumifae": {
+  "name": "Lumifae",
+  "type": "luz",
+  "profile": {
+   "name": "Fada arcana",
+   "mods": {
+    "cdr": 0.1,
+    "summ": 0.15,
+    "hp": -0.1
+   }
+  },
+  "basic": {
+   "n": "Centelha feérica",
+   "d": "Ataque de projétil."
+  },
+  "cls": "Fada astral",
+  "boss": false
+ },
+ "b_fungo": {
+  "name": "Musgorrão",
+  "type": "planta",
+  "profile": {
+   "name": "Aventureiro",
+   "mods": {}
+  },
+  "basic": {
+   "n": "Espinho Verde"
+  },
+  "cls": null,
+  "boss": true
+ },
+ "b_espectro": {
+  "name": "Espectro Ossudo",
+  "type": "sombra",
+  "profile": {
+   "name": "Aventureiro",
+   "mods": {}
+  },
+  "basic": {
+   "n": "Garra Sombria"
+  },
+  "cls": null,
+  "boss": true
+ },
+ "b_tent": {
+  "name": "Abissal",
+  "type": "sombra",
+  "profile": {
+   "name": "Aventureiro",
+   "mods": {}
+  },
+  "basic": {
+   "n": "Garra Sombria"
+  },
+  "cls": null,
+  "boss": true
+ },
+ "b_fungor": {
+  "name": "Fungor",
+  "type": "fogo",
+  "profile": {
+   "name": "Aventureiro",
+   "mods": {}
+  },
+  "basic": {
+   "n": "Chama Viva"
+  },
+  "cls": null,
+  "boss": true
+ }
+}

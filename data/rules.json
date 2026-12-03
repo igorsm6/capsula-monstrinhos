@@ -1,0 +1,91 @@
+{
+ "G_POOL": [
+  "brasa",
+  "brasa",
+  "gota",
+  "gota",
+  "folha",
+  "folha",
+  "pedra",
+  "neve"
+ ],
+ "H_POOL": [
+  "fumo",
+  "fumo",
+  "fumo",
+  "estrela",
+  "estrela",
+  "neve",
+  "pedra"
+ ],
+ "ADV": {
+  "fogo": [
+   "planta",
+   "gelo"
+  ],
+  "água": [
+   "fogo",
+   "pedra"
+  ],
+  "planta": [
+   "água",
+   "pedra"
+  ],
+  "gelo": [
+   "planta"
+  ],
+  "pedra": [
+   "fogo",
+   "luz",
+   "gelo"
+  ],
+  "luz": [
+   "sombra"
+  ],
+  "sombra": [
+   "luz"
+  ]
+ },
+ "FXC": {
+  "fogo": [
+   "#ff5a1f",
+   "#ffb347",
+   "#fff1a8"
+  ],
+  "água": [
+   "#3fa7ff",
+   "#9fdcff",
+   "#ffffff"
+  ],
+  "planta": [
+   "#3ddc6a",
+   "#a8f58a",
+   "#1f8a3a"
+  ],
+  "pedra": [
+   "#8a8394",
+   "#c4bdd0",
+   "#5a5464"
+  ],
+  "gelo": [
+   "#bfe8ff",
+   "#ffffff",
+   "#7ab8ff"
+  ],
+  "luz": [
+   "#ffe066",
+   "#fff7c2",
+   "#ffffff"
+  ],
+  "sombra": [
+   "#7b5cc4",
+   "#b69cff",
+   "#e0d4ff"
+  ]
+ },
+ "NEED": {
+  "mata": 12,
+  "bosque": 14,
+  "caverna": 16
+ }
+}
