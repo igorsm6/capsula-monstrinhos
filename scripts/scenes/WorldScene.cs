@@ -22,6 +22,9 @@ public partial class WorldScene : Node2D
     private bool _leaving;
     private const float Zoom = 1.25f;
     private const int MaxFoes = 5;
+    // painel de baixo ≈ 388 px de tela e barra de cima ≈ 64 px; com zoom 1,25:
+    private const int DeckWorld = 310;      // altura do painel em unidades do mundo
+    private const float CamOffset = 130;    // centraliza o jogador na faixa visível
 
     // interface
     private TopBar _top;
@@ -167,11 +170,13 @@ public partial class WorldScene : Node2D
             Zoom = new Vector2(Zoom, Zoom),
             // a câmera passa um pouco das bordas: em cima fica a barra de status e embaixo os controles,
             // então o monstrinho precisa de folga para nunca ficar escondido atrás deles
-            LimitLeft = 0, LimitTop = -190, LimitRight = (int)Grid.Size, LimitBottom = (int)Grid.Size + 330,
+            LimitLeft = 0, LimitTop = -60, LimitRight = (int)Grid.Size, LimitBottom = (int)Grid.Size + DeckWorld,
             PositionSmoothingEnabled = true, PositionSmoothingSpeed = 6,
         };
         PlayerNode.AddChild(_cam);
         _cam.MakeCurrent();
+        _cam.Offset = new Vector2(0, CamOffset);
+        _cam.CallDeferred(Camera2D.MethodName.ResetSmoothing);
 
         // folhinhas ao vento presas na câmera
         _cam.AddChild(new CpuParticles2D
@@ -219,8 +224,12 @@ public partial class WorldScene : Node2D
         bottom.MouseFilter = Control.MouseFilterEnum.Ignore;
         root.AddChild(bottom);
 
+        // painel de controle opaco (estilo console): a folga da câmera fica escondida atrás dele
+        var deck = new PanelContainer();
+        deck.AddThemeStyleboxOverride("panel", Ui.Box(new Color("0e1512"), Ui.Line, 0, 0, 0));
+        bottom.AddChild(deck);
         var controls = new HBoxContainer { CustomMinimumSize = new Vector2(0, 300), MouseFilter = Control.MouseFilterEnum.Ignore };
-        bottom.AddChild(controls);
+        deck.AddChild(controls);
         _stick = new VirtualJoystick { CustomMinimumSize = new Vector2(330, 300) };
         controls.AddChild(_stick);
         controls.AddChild(new Control { SizeFlagsHorizontal = Control.SizeFlags.ExpandFill, MouseFilter = Control.MouseFilterEnum.Ignore });
@@ -620,9 +629,9 @@ public partial class WorldScene : Node2D
         if (_shake > 0)
         {
             _shake = Math.Max(0, _shake - delta * 30);
-            _cam.Offset = new Vector2((float)((_rng.NextDouble() - 0.5) * _shake * 2), (float)((_rng.NextDouble() - 0.5) * _shake * 2)) + new Vector2(0, 120);
+            _cam.Offset = new Vector2((float)((_rng.NextDouble() - 0.5) * _shake * 2), (float)((_rng.NextDouble() - 0.5) * _shake * 2)) + new Vector2(0, CamOffset);
         }
-        else _cam.Offset = new Vector2(0, 120);
+        else _cam.Offset = new Vector2(0, CamOffset);
 
         // HUD
         var m = PlayerNode.M;

@@ -43,6 +43,7 @@ public partial class HabitatScene : Node2D
         BuildUi();
         SpawnMonsters();
         Select(Game.I.S.Selected?.Id);
+        if (_sel != null) _cam.Position = _sel.Position; // começa já no monstrinho (sem deslizar)
         RefreshUi();
     }
 
@@ -107,6 +108,7 @@ public partial class HabitatScene : Node2D
         };
         AddChild(_cam);
         _cam.MakeCurrent();
+        _cam.CallDeferred(Camera2D.MethodName.ResetSmoothing);
     }
 
     private void SpawnMonsters()
