@@ -413,8 +413,19 @@ public partial class WorldScene : Node2D
         }
     }
 
+    /// Usado pelo teste automático: cria um selvagem num ponto livre perto de pos.
+    public Foe DebugSpawnFoe(string sp, int lv, Vector2 pos)
+    {
+        var free = Grid.NearestFree(pos.X, pos.Y);
+        var f = new Foe { Position = new Vector2((float)free.x, (float)free.y) };
+        _ysort.AddChild(f);
+        f.Setup(this, Grid, sp, lv, 0);
+        _foes.Add(f);
+        return f;
+    }
+
     // ---------- Captura ----------
-    private async void ThrowCapsule()
+    public async void ThrowCapsule()
     {
         var s = Game.I.S;
         if (PlayerNode.Dead) return;

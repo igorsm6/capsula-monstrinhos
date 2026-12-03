@@ -17,6 +17,7 @@ config/icon="res://icon.svg"
 Data="*res://scripts/autoload/Data.cs"
 Game="*res://scripts/autoload/Game.cs"
 Router="*res://scripts/autoload/Router.cs"
+Smoke="*res://scripts/autoload/Smoke.cs"
 
 [display]
 

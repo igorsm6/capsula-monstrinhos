@@ -1,10 +1,15 @@
-# Gera o .exe para Windows na nuvem do GitHub a cada push (ou manualmente em Actions → Run workflow).
-# O resultado fica em Actions → (a execução) → Artifacts → CapsulaMonstrinhos-Windows.
+# 1) Testes da lógica  2) Teste do jogo rodando (prints)  3) Exportação do .exe para Windows.
+# O .exe fica em Actions → (a execução) → Artifacts → CapsulaMonstrinhos-Windows.
+# Os prints do teste ficam no ramo "ci-prints" do repositório.
 name: Exportar Windows
 
 on:
   push:
+    branches: [main]
   workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   windows:
@@ -26,10 +31,40 @@ jobs:
           use-dotnet: true
           include-templates: true
 
-      - name: Importar recursos e compilar o C#
+      - name: Compilar o C# e importar recursos
         run: |
-          godot --headless --import || true
+          dotnet build CapsulaMonstrinhos.csproj
           dotnet build CapsulaMonstrinhos.csproj -c ExportRelease
+          godot --headless --import || true
+
+      - name: Teste do jogo rodando (com prints)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq xvfb libgl1-mesa-dri libglu1-mesa > /dev/null
+          mkdir -p ci-prints
+          set +e
+          timeout 240 xvfb-run -a -s "-screen 0 720x1280x24" \
+            godot --rendering-driver opengl3 --resolution 720x1280 --path . -- --smoke=$PWD/ci-prints 2>&1 | tee smoke.log
+          code=${PIPESTATUS[0]}
+          set -e
+          grep -E "SMOKE|ERROR|Exception|exception" smoke.log | grep -v "SMOKE print" > ci-prints/resumo.txt || true
+          cat ci-prints/resumo.txt
+          echo "codigo=$code" >> ci-prints/resumo.txt
+          echo "SMOKE_CODE=$code" >> $GITHUB_ENV
+
+      - name: Publicar prints no ramo ci-prints
+        if: always()
+        run: |
+          cd ci-prints
+          git init -q -b ci-prints
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Prints do teste ${GITHUB_SHA::7}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" ci-prints
+
+      - name: Falhar se o teste do jogo falhou
+        run: test "$SMOKE_CODE" = "0"
 
       - name: Exportar
         run: |
